@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README - AutoCAD Drawing Summary MCP Server</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #16212d;
+      background: #edf2f7;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(980px, 92%);
+      margin: 28px auto;
+      background: #ffffff;
+      border: 1px solid #cfd9e5;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(22, 33, 45, 0.08);
+    }
+
+    .hero {
+      padding: 34px 42px;
+      color: #ffffff;
+      background: #12355b;
+      border-bottom: 6px solid #167c80;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #bde7e7;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 14px 0 0;
+      font-size: 17px;
+      color: #e2edf8;
+    }
+
+    main {
+      padding: 34px 42px 42px;
+    }
+
+    section {
+      margin-bottom: 30px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid #d7e0ea;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: #12355b;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      color: #284969;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .summary-grid,
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      border: 1px solid #cfd9e5;
+      border-left: 4px solid #167c80;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fbfd;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #12355b;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      border: 1px solid #cfd9e5;
+    }
+
+    th {
+      color: #ffffff;
+      background: #12355b;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fbfd;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      color: #0f3d55;
+      background: #eef6f8;
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+
+    pre {
+      margin: 12px 0 0;
+      padding: 16px;
+      overflow-x: auto;
+      color: #edf6ff;
+      background: #101820;
+      border-radius: 8px;
+      border-left: 4px solid #9b6a2f;
+    }
+
+    pre code {
+      color: inherit;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #fff8eb;
+      border: 1px solid #e5c995;
+      border-radius: 8px;
+      color: #503b17;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      position: relative;
+      padding: 14px 16px 14px 54px;
+      border: 1px solid #cfd9e5;
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #ffffff;
+      background: #167c80;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #d7e0ea;
+      color: #5a6875;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">MCP Summary Project README</p>
+      <h1>AutoCAD Drawing Summary MCP Server</h1>
+      <p>
+        A Python-based MCP server that connects to AutoCAD, reads the active DWG drawing,
+        and returns a clear summary of key drawing objects.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Summary</h2>
+        <p>
+          This project creates an MCP server named <code>autocad-summary</code>. The server
+          exposes a tool called <code>get_drawing_summary</code>, which connects to AutoCAD and
+          counts common objects in the currently opened drawing.
+        </p>
+        <p>
+          The tool reads the active AutoCAD DWG file and returns a readable text report containing
+          counts for lines, circles, arcs, polylines, and text objects.
+        </p>
+
+        <div class="summary-grid">
+          <div class="info-box">
+            <strong>Server Name</strong>
+            autocad-summary
+          </div>
+          <div class="info-box">
+            <strong>Main Tool</strong>
+            get_drawing_summary
+          </div>
+          <div class="info-box">
+            <strong>Main Output</strong>
+            Drawing object count summary
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tools and Tech Stack Used</h2>
+        <div class="tech-grid">
+          <div class="info-box"><strong>Python</strong>Used to write the MCP server and AutoCAD logic.</div>
+          <div class="info-box"><strong>MCP Python SDK</strong>Used to create an MCP-compatible server.</div>
+          <div class="info-box"><strong>FastMCP</strong>Used to define the MCP server and tool quickly.</div>
+          <div class="info-box"><strong>pyautocad</strong>Used to connect Python with AutoCAD.</div>
+          <div class="info-box"><strong>pywin32</strong>Supports Windows COM automation.</div>
+          <div class="info-box"><strong>pythoncom</strong>Initializes COM before AutoCAD access.</div>
+          <div class="info-box"><strong>AutoCAD</strong>Provides the active DWG drawing to summarize.</div>
+          <div class="info-box"><strong>Claude Desktop</strong>Example MCP client for calling the tool.</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Purpose</h2>
+        <p>
+          The purpose of this project is to let an MCP client request a quick summary of the
+          current AutoCAD drawing without manually counting drawing entities inside AutoCAD.
+        </p>
+        <p>
+          It is useful when a user wants a fast overview of drawing contents, especially basic
+          object types such as lines, circles, arcs, polylines, and text.
+        </p>
+      </section>
+
+      <section>
+        <h2>Project Files</h2>
+        <pre><code>MCP_SUMMARY/
+|-- autocad_service.py
+|-- server.py
+|-- requirements.txt
+`-- claude_desktop_config.json</code></pre>
+
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>server.py</code></td>
+              <td>Creates the FastMCP server and exposes the <code>get_drawing_summary</code> tool.</td>
+            </tr>
+            <tr>
+              <td><code>autocad_service.py</code></td>
+              <td>Connects to AutoCAD, reads drawing objects, counts supported object types, and returns the final summary.</td>
+            </tr>
+            <tr>
+              <td><code>requirements.txt</code></td>
+              <td>Lists the Python packages required to run the project.</td>
+            </tr>
+            <tr>
+              <td><code>claude_desktop_config.json</code></td>
+              <td>Reserved for Claude Desktop MCP server configuration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Requirements to Run on Any System</h2>
+        <ul>
+          <li>Windows operating system</li>
+          <li>Python installed and added to PATH</li>
+          <li>AutoCAD installed on the same system</li>
+          <li>AutoCAD available through Windows COM automation</li>
+          <li>A DWG file opened in AutoCAD before using the tool</li>
+          <li>Internet connection for installing Python packages</li>
+          <li>Claude Desktop or another MCP-compatible client</li>
+        </ul>
+
+        <h3>Python Packages</h3>
+        <pre><code>mcp
+pyautocad
+pywin32</code></pre>
+
+        <div class="callout">
+          This project is designed for Windows because AutoCAD desktop automation depends on
+          Windows COM support.
+        </div>
+      </section>
+
+      <section>
+        <h2>Setup</h2>
+        <div class="steps">
+          <div class="step">
+            <strong>Install Python.</strong>
+            Download Python from <code>https://www.python.org/downloads/</code> and enable
+            <code>Add Python to PATH</code> during installation.
+            <pre><code>python --version</code></pre>
+          </div>
+
+          <div class="step">
+            <strong>Install AutoCAD.</strong>
+            Install AutoCAD on the Windows system and open it once manually to confirm it starts correctly.
+          </div>
+
+          <div class="step">
+            <strong>Open the project folder in PowerShell.</strong>
+            <pre><code>cd C:\Users\Dell\Desktop\MCP_SUMMARY</code></pre>
+          </div>
+
+          <div class="step">
+            <strong>Install required dependencies.</strong>
+            <pre><code>pip install -r requirements.txt</code></pre>
+          </div>
+
+          <div class="step">
+            <strong>Open a DWG file in AutoCAD.</strong>
+            Open AutoCAD, load the drawing you want to summarize, and keep AutoCAD running.
+          </div>
+
+          <div class="step">
+            <strong>Run the MCP server.</strong>
+            <pre><code>python server.py</code></pre>
+          </div>
+
+          <div class="step">
+            <strong>Configure Claude Desktop.</strong>
+            Add the server configuration to the Claude Desktop MCP configuration file.
+            <pre><code>{
+  "mcpServers": {
+    "autocad-summary": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\Dell\\Desktop\\MCP_SUMMARY\\server.py"
+      ]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Detailed Working Steps</h2>
+        <ol>
+          <li>The MCP client starts <code>server.py</code>.</li>
+          <li><code>server.py</code> creates the MCP server named <code>autocad-summary</code>.</li>
+          <li>The server exposes the tool <code>get_drawing_summary</code>.</li>
+          <li>When the tool is called, it runs <code>generate_drawing_summary()</code>.</li>
+          <li><code>pythoncom.CoInitialize()</code> initializes COM for AutoCAD automation.</li>
+          <li><code>pyautocad</code> connects to AutoCAD using <code>Autocad(create_if_not_exists=True)</code>.</li>
+          <li>The code waits 3 seconds to give AutoCAD time to stabilize.</li>
+          <li>The service retries object reading up to 5 times if AutoCAD is temporarily busy.</li>
+          <li>The code loops through objects in the active drawing.</li>
+          <li>It checks each object's <code>ObjectName</code>.</li>
+          <li>It counts lines, circles, arcs, polylines, text, and MText objects.</li>
+          <li>The final drawing summary is returned to the MCP client.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Usage</h2>
+        <ol>
+          <li>Open AutoCAD.</li>
+          <li>Open the DWG drawing that needs to be summarized.</li>
+          <li>Start Claude Desktop or another MCP-compatible client.</li>
+          <li>Ask the client to call the <code>get_drawing_summary</code> tool.</li>
+          <li>Read the returned object count summary.</li>
+        </ol>
+
+        <h3>Example Output</h3>
+        <pre><code>Drawing Summary
+
+Lines: 12
+Circles: 5
+Arcs: 3
+Polylines: 8
+Text Objects: 4
+
+Total Objects: 32</code></pre>
+      </section>
+
+      <p class="footer-note">
+        README generated for the MCP_SUMMARY AutoCAD Drawing Summary MCP Server project.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

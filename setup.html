@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup - AutoCAD Drawing Summary MCP Server</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      background: #f4f7fb;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #12355b;
+      color: #ffffff;
+      padding: 30px 8%;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: 0;
+    }
+
+    header p {
+      margin: 0;
+      color: #dce9f7;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 8%;
+      background: #ffffff;
+      border-bottom: 1px solid #d8e0ea;
+    }
+
+    nav a {
+      color: #12355b;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid #c9d6e4;
+      border-radius: 6px;
+      background: #f8fbff;
+    }
+
+    main {
+      width: min(1000px, 88%);
+      margin: 32px auto;
+    }
+
+    section {
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid #d8e0ea;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #12355b;
+      font-size: 24px;
+    }
+
+    h3 {
+      color: #234b73;
+      margin-bottom: 8px;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      background: #0f1720;
+      color: #e8f0f8;
+      border-radius: 8px;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #52616f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Setup</h1>
+    <p>Requirements and installation steps for running the MCP server.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="setup.html">Setup</a>
+    <a href="usage.html">Usage</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Requirements</h2>
+      <ul>
+        <li>Windows operating system</li>
+        <li>Python installed</li>
+        <li>AutoCAD installed</li>
+        <li>AutoCAD accessible through Windows COM automation</li>
+        <li>A DWG file opened in AutoCAD</li>
+        <li>Internet connection for installing Python packages</li>
+        <li>Claude Desktop or another MCP-compatible client</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Python Packages</h2>
+      <pre><code>mcp
+pyautocad
+pywin32</code></pre>
+    </section>
+
+    <section>
+      <h2>Detailed Setup Steps</h2>
+
+      <h3>Step 1: Install Python</h3>
+      <p>Install Python from the official website:</p>
+      <pre><code>https://www.python.org/downloads/</code></pre>
+      <p>During installation, select <code>Add Python to PATH</code>.</p>
+      <p>Verify the installation:</p>
+      <pre><code>python --version</code></pre>
+
+      <h3>Step 2: Install AutoCAD</h3>
+      <p>Install AutoCAD on the Windows system and open it once manually to confirm it starts correctly.</p>
+
+      <h3>Step 3: Open the Project Folder</h3>
+      <pre><code>cd C:\Users\Dell\Desktop\MCP_SUMMARY</code></pre>
+
+      <h3>Step 4: Install Dependencies</h3>
+      <pre><code>pip install -r requirements.txt</code></pre>
+
+      <h3>Step 5: Open a Drawing in AutoCAD</h3>
+      <ol>
+        <li>Open AutoCAD.</li>
+        <li>Open the DWG file you want to summarize.</li>
+        <li>Keep AutoCAD running.</li>
+      </ol>
+
+      <h3>Step 6: Run the MCP Server</h3>
+      <pre><code>python server.py</code></pre>
+
+      <h3>Step 7: Configure Claude Desktop</h3>
+      <pre><code>{
+  "mcpServers": {
+    "autocad-summary": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\Dell\\Desktop\\MCP_SUMMARY\\server.py"
+      ]
+    }
+  }
+}</code></pre>
+      <p>After saving the configuration, restart Claude Desktop.</p>
+    </section>
+  </main>
+
+  <footer>
+    AutoCAD Drawing Summary MCP Server
+  </footer>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usage - AutoCAD Drawing Summary MCP Server</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2933;
+      background: #f4f7fb;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #12355b;
+      color: #ffffff;
+      padding: 30px 8%;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      letter-spacing: 0;
+    }
+
+    header p {
+      margin: 0;
+      color: #dce9f7;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 16px 8%;
+      background: #ffffff;
+      border-bottom: 1px solid #d8e0ea;
+    }
+
+    nav a {
+      color: #12355b;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid #c9d6e4;
+      border-radius: 6px;
+      background: #f8fbff;
+    }
+
+    main {
+      width: min(1000px, 88%);
+      margin: 32px auto;
+    }
+
+    section {
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid #d8e0ea;
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #12355b;
+      font-size: 24px;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      background: #0f1720;
+      color: #e8f0f8;
+      border-radius: 8px;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+    }
+
+    .flow {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 14px 14px 14px 52px;
+      border: 1px solid #d8e0ea;
+      border-radius: 8px;
+      background: #fbfdff;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #12355b;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #52616f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Usage</h1>
+    <p>How the MCP server works and how to use it with an active AutoCAD drawing.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="setup.html">Setup</a>
+    <a href="usage.html">Usage</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>How It Works</h2>
+      <div class="flow">
+        <div class="step">The MCP client starts the server using <code>server.py</code>.</div>
+        <div class="step"><code>server.py</code> creates an MCP server named <code>autocad-summary</code>.</div>
+        <div class="step">The MCP server exposes the tool <code>get_drawing_summary</code>.</div>
+        <div class="step">When the tool is called, it runs <code>generate_drawing_summary</code>.</div>
+        <div class="step">The service connects to AutoCAD using <code>pyautocad</code>.</div>
+        <div class="step">The code waits 3 seconds so AutoCAD can stabilize.</div>
+        <div class="step">It loops through all objects in the active drawing.</div>
+        <div class="step">It checks each object name and increases the matching count.</div>
+        <div class="step">It creates a final text summary and returns it to the MCP client.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Using the Project</h2>
+      <ol>
+        <li>Open AutoCAD.</li>
+        <li>Open the DWG drawing you want to summarize.</li>
+        <li>Start Claude Desktop or another MCP-compatible client.</li>
+        <li>Ask the client to use the <code>get_drawing_summary</code> tool.</li>
+        <li>Read the returned summary.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Example Output</h2>
+      <pre><code>Drawing Summary
+
+Lines: 12
+Circles: 5
+Arcs: 3
+Polylines: 8
+Text Objects: 4
+
+Total Objects: 32</code></pre>
+    </section>
+
+    <section>
+      <h2>Notes</h2>
+      <ul>
+        <li>The current code uses <code>Autocad(create_if_not_exists=True)</code>, so it can open AutoCAD if AutoCAD is not already running.</li>
+        <li>The service waits 3 seconds before reading objects.</li>
+        <li>Unsupported or unreadable objects may be skipped.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    AutoCAD Drawing Summary MCP Server
+  </footer>
+</body>
+</html>
